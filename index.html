@@ -19,7 +19,7 @@
       --branco: #ffffff;
       --alerta-bg: #fff2eb;
       --alerta-borda: #b84228;
-      --logo-bg: url('logo-espumafest.png');
+      --logo-bg: url('./logo-espumafest.png');
     }
 
     * { box-sizing: border-box; }
@@ -48,9 +48,9 @@
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(223, 244, 242, 0.82) 0%,
-        rgba(253, 246, 231, 0.78) 55%,
-        rgba(253, 246, 231, 0.68) 100%
+        rgba(223, 244, 242, 0.56) 0%,
+        rgba(253, 246, 231, 0.52) 55%,
+        rgba(253, 246, 231, 0.45) 100%
       );
       pointer-events: none;
       z-index: 0;
@@ -478,7 +478,7 @@
     <div class="wrap topo">
       <div class="marca-grupo">
         <div class="logo-box" aria-label="Logo da Espumafest">
-          <img src="logo-espumafest.png" alt="Logo Espumafest" onerror="this.style.display='none'; this.parentNode.textContent='LOGO'" />
+          <img id="logo-topo" src="./logo-espumafest.png" alt="Logo Espumafest" />
         </div>
         <div class="marca">
           <h1>Espuma<span>fest</span></h1>
@@ -730,8 +730,45 @@
       8: 880
     };
 
+    const CANDIDATOS_LOGO = [
+      './logo-espumafest.png',
+      './logo-espumafest.jpg',
+      './logo-espumafest.webp',
+      './logo.png',
+      './logo.jpg',
+      './Logo.png',
+      './assets/logo-espumafest.png',
+      './assets/logo.png',
+      './img/logo-espumafest.png',
+      './img/logo.png'
+    ];
+
     const el = (id) => document.getElementById(id);
     const fmtBRL = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    function resolverLogo() {
+      const img = el('logo-topo');
+      let idx = 0;
+
+      function tentarProximo() {
+        if (idx >= CANDIDATOS_LOGO.length) {
+          img.style.display = 'none';
+          img.parentNode.textContent = 'LOGO';
+          return;
+        }
+        const caminho = CANDIDATOS_LOGO[idx++];
+        const probe = new Image();
+        probe.onload = () => {
+          const cacheBust = `${caminho}?v=${Date.now()}`;
+          img.src = cacheBust;
+          document.documentElement.style.setProperty('--logo-bg', `url('${cacheBust}')`);
+        };
+        probe.onerror = tentarProximo;
+        probe.src = caminho;
+      }
+
+      tentarProximo();
+    }
 
     function calcularHorario() {
       const inicio = el('hora-inicio').value;
@@ -865,6 +902,7 @@
       el('status-msg').textContent = ok ? 'Orçamento copiado para a área de transferência.' : 'Não foi possível copiar automaticamente.';
     });
 
+    resolverLogo();
     montarMensagem();
   </script>
 </body>
