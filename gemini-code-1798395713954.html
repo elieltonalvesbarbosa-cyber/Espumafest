@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EspumaFest — Futebol de Sabão (Indaiatuba)</title>
+  <style>
+    :root { --azul:#0b4da2; --azul-escuro:#072f66; --azul-claro:#eaf2ff; --amarelo:#ffd400; --borda:#d6e2f0; --texto:#102033; --muted:#52657a; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,Segoe UI,Arial,sans-serif; background:#f4f8fd; color:var(--texto); }
+    header { background:linear-gradient(135deg,var(--azul-escuro),var(--azul)); color:#fff; padding:16px; border-bottom:4px solid var(--amarelo); }
+    .wrap { max-width:1100px; margin:0 auto; padding:0 16px; }
+    .top { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; }
+    .layout { display:grid; grid-template-columns:1fr 330px; gap:18px; margin:18px auto 48px; align-items:start; }
+    @media (max-width:900px) { .layout { grid-template-columns:1fr; } }
+    .card { background:#fff; border:1px solid var(--borda); border-radius:14px; padding:16px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; }
+    .item { border:1px solid var(--borda); border-radius:12px; padding:12px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; background:#fcfdff; }
+    .meta { font-size:.84rem; color:var(--muted); }
+    .preco { font-size:1.08rem; font-weight:800; color:var(--azul); }
+    .field { display:flex; flex-direction:column; gap:4px; margin-bottom:10px; }
+    label { font-size:.82rem; font-weight:700; color:var(--azul-escuro); }
+    input,select { width:100%; padding:9px 10px; border:1px solid var(--borda); border-radius:8px; }
+    button,a.btn { border:none; border-radius:9px; padding:10px 12px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-flex; justify-content:center; align-items:center; }
+    .btn-amarelo { background:var(--amarelo); color:var(--azul-escuro); }
+    .btn-whats { background:#1ea952; color:#fff; }
+    .btn-link { background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.3); }
+    .aviso { background:#fff9db; border:1px solid #f0d24b; color:#5c4600; padding:10px 12px; border-radius:10px; font-size:.85rem; margin-bottom:12px; }
+    .box { border:1px solid var(--borda); border-radius:10px; padding:10px; background:#f9fbff; margin-bottom:10px; }
+    .linha { display:flex; justify-content:space-between; margin:5px 0; font-size:.92rem; }
+    .total { font-weight:900; font-size:1.06rem; border-top:1px solid var(--borda); padding-top:8px; color:var(--azul-escuro); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div>
+        <h1 style="margin:0;font-size:1.25rem;">EspumaFest — Futebol de Sabão</h1>
+        <div class="meta" style="color:#dceaff;">Indaiatuba (SP) • Base CEP 13348-310 • WhatsApp (19) 99608-4100</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-whats" id="btnTopoWhats" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        <a class="btn btn-link" href="painel.html">Meu painel</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="card">
+      <div class="aviso">A confirmação da vaga ocorre apenas no WhatsApp <strong>5519996084100</strong> + comprovante PIX. Frete: <strong>R$ 0,00 (a combinar)</strong>.</div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:end;margin-bottom:12px;">
+        <h2 style="margin:0;">Brinquedos disponíveis</h2>
+        <div class="field" style="margin:0;min-width:200px;">
+          <label for="dataFiltro">Data do evento</label>
+          <input type="date" id="dataFiltro" />
+        </div>
+      </div>
+      <div id="catalogo" class="grid"></div>
+    </section>
+
+    <aside class="card">
+      <h2 style="margin:0 0 10px;">Pré-reserva</h2>
+      <div class="field"><label>Seu nome</label><input id="nome" placeholder="Ex.: Maria Silva" /></div>
+      <div class="field"><label>Seu WhatsApp</label><input id="whats" placeholder="19999999999" /></div>
+      <div class="field"><label>CEP (base 13348-310)</label><input id="cep" value="13348-310" maxlength="9" /></div>
+      <div class="field">
+        <label>Cidade / região</label>
+        <select id="regiao">
+          <option>Indaiatuba (Base - 13348-310)</option>
+          <option>Itu (Região próxima)</option>
+          <option>Salto (Região próxima)</option>
+          <option>Monte Mor / Elias Fausto</option>
+          <option>Campinas / Região</option>
+        </select>
+      </div>
+      <div id="carrinho" class="box"><span class="meta">Nenhum item selecionado.</span></div>
+      <div class="linha"><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
+      <div class="linha"><span>Frete</span><strong>R$ 0,00 (a combinar)</strong></div>
+      <div class="linha total"><span>Total estimado</span><span id="total">R$ 0,00</span></div>
+      <div style="display:grid;gap:8px;margin-top:12px;">
+        <button class="btn btn-amarelo" id="btnSalvarPre" type="button">Registrar pré-reserva local</button>
+        <a class="btn btn-whats" id="btnEnviarWhats" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const WHATS = "5519996084100";
+    const KEY = "espumafest_db_v1";
+    const padrao = {
+      itens: [
+        { id:"fut-sabao", nome:"Futebol de Sabão", estoque:2, preco:650, voltagem:"110V/220V", espaco:"12x6m" },
+        { id:"toboga", nome:"Tobogã Inflável", estoque:1, preco:480, voltagem:"110V", espaco:"7x4m" }
+      ],
+      reservas: [],
+      bloqueios: []
+    };
+
+    const lerDb = () => {
+      try { return { ...structuredClone(padrao), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; }
+      catch { return structuredClone(padrao); }
+    };
+    const gravarDb = (db) => localStorage.setItem(KEY, JSON.stringify(db));
+    const brl = (v) => Number(v || 0).toLocaleString("pt-BR", { style:"currency", currency:"BRL" });
+    const hoje = () => new Date().toISOString().slice(0,10);
+
+    let carrinho = [];
+    const dataEl = document.getElementById("dataFiltro");
+    dataEl.value = hoje();
+
+    function saldo(item, data) {
+      const db = lerDb();
+      if (db.bloqueios.includes(data)) return 0;
+      const usado = db.reservas
+        .filter(r => r.data === data && r.status !== "cancelada")
+        .reduce((s, r) => s + r.itens.filter(i => i.id === item.id).reduce((a, b) => a + b.qtd, 0), 0);
+      return Math.max(0, item.estoque - usado);
+    }
+
+    function atualizarWhats() {
+      const nome = document.getElementById("nome").value.trim() || "Cliente";
+      const whats = document.getElementById("whats").value.trim() || "não informado";
+      const cep = document.getElementById("cep").value.trim() || "13348-310";
+      const regiao = document.getElementById("regiao").value;
+      const itens = carrinho.length ? carrinho.map(i => `- ${i.qtd}x ${i.nome} (${brl(i.preco*i.qtd)})`).join("\n") : "- A definir";
+      const sub = carrinho.reduce((s,i) => s + i.preco*i.qtd, 0);
+      const txt = [
+        "Olá EspumaFest! Pré-reserva:",
+        `Nome: ${nome} (${whats})`,
+        `Data: ${dataEl.value}`,
+        `CEP: ${cep} | ${regiao}`,
+        itens,
+        `Subtotal: ${brl(sub)} | Frete: R$ 0,00 (a combinar)`
+      ].join("\n");
+      document.getElementById("btnEnviarWhats").href = `https://wa.me/${WHATS}?text=${encodeURIComponent(txt)}`;
+      document.getElementById("btnTopoWhats").href = `https://wa.me/${WHATS}?text=${encodeURIComponent("Olá EspumaFest! Quero consultar disponibilidade em Indaiatuba.")}`;
+    }
+
+    function render() {
+      const db = lerDb();
+      const data = dataEl.value;
+      document.getElementById("catalogo").innerHTML = db.itens.map(item => {
+        const disp = saldo(item, data);
+        const noCar = carrinho.find(c => c.id === item.id)?.qtd || 0;
+        const pode = disp - noCar > 0;
+        return `
+          <div class="item">
+            <div>
+              <strong>${item.nome}</strong>
+              <div class="meta">${item.voltagem} • ${item.espaco}</div>
+              <div class="meta">${db.bloqueios.includes(data) ? "Bloqueado (chuva/manut.)" : `Disponível: ${disp}`}</div>
+              <div class="preco" style="margin-top:6px;">${brl(item.preco)}</div>
+            </div>
+            <button class="btn btn-amarelo" ${pode ? "" : "disabled"} onclick="addItem('${item.id}')">Adicionar</button>
+          </div>`;
+      }).join("");
+
+      const box = document.getElementById("carrinho");
+      box.innerHTML = carrinho.length
+        ? carrinho.map((c,i) => `<div class="linha"><span>${c.qtd}x ${c.nome}</span><button onclick="remItem(${i})">x</button></div>`).join("")
+        : `<span class="meta">Nenhum item selecionado.</span>`;
+      const sub = carrinho.reduce((s,i) => s + i.preco*i.qtd, 0);
+      document.getElementById("subtotal").textContent = brl(sub);
+      document.getElementById("total").textContent = brl(sub);
+      atualizarWhats();
+    }
+
+    window.addItem = (id) => {
+      const item = lerDb().itens.find(x => x.id === id);
+      if (!item) return;
+      const hit = carrinho.find(x => x.id === id);
+      if (hit) hit.qtd++; else carrinho.push({ id:item.id, nome:item.nome, preco:item.preco, qtd:1 });
+      render();
+    };
+    window.remItem = (i) => { carrinho.splice(i,1); render(); };
+
+    document.getElementById("btnSalvarPre").addEventListener("click", () => {
+      if (!carrinho.length) return alert("Adicione ao menos 1 brinquedo.");
+      const db = lerDb();
+      const total = carrinho.reduce((s,i) => s + i.preco*i.qtd, 0);
+      db.reservas.unshift({
+        id: "RES-" + Date.now().toString().slice(-5),
+        nome: document.getElementById("nome").value.trim() || "Cliente",
+        telefone: document.getElementById("whats").value.trim() || "19996084100",
+        data: dataEl.value,
+        cep: document.getElementById("cep").value.trim() || "13348-310",
+        regiao: document.getElementById("regiao").value,
+        itens: structuredClone(carrinho),
+        frete: 0,
+        total,
+        status: "pendente WhatsApp + PIX"
+      });
+      gravarDb(db);
+      carrinho = [];
+      render();
+      alert("Pré-reserva enviada para o seu painel. Agora confirme no WhatsApp.");
+    });
+
+    ["nome","whats","cep","regiao","dataFiltro"].forEach(id => document.getElementById(id).addEventListener("input", render));
+    window.addEventListener("storage", render);
+    render();
+  </script>
+</body>
+</html>
