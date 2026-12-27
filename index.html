@@ -20,7 +20,7 @@
       --branco: #ffffff;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -50,24 +50,26 @@
 
     .marca {
       display: flex;
+      flex-wrap: nowrap;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       flex: 1 1 360px;
+      min-width: 0;
     }
 
     .logo-moldura {
-      padding: 4px;
-      border-radius: 22px;
+      padding: 3px;
+      border-radius: 50%;
       background: linear-gradient(135deg, #fff3c4, var(--sol), var(--coral));
-      box-shadow: 0 10px 26px rgba(0,0,0,.32), 0 0 0 2px rgba(255,255,255,.35);
+      box-shadow: 0 8px 20px rgba(0,0,0,.28), 0 0 0 2px rgba(255,255,255,.35);
       flex: 0 0 auto;
     }
 
     .logo {
       display: block;
-      width: 170px;
-      height: 108px;
-      border-radius: 18px;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
       object-fit: cover;
       background: #063d47;
     }
@@ -212,10 +214,10 @@
     @media (max-width: 860px) { .cep-box { flex-direction: column; align-items: stretch; } }
 
     @media (max-width: 600px) {
-      .marca { flex-direction: column; align-items: flex-start; gap: 10px; }
-      .logo-moldura { width: 100%; }
-      .logo { width: 100%; height: 155px; }
-      .marca h1 { font-size: 1.55rem; }
+      .marca { gap: 12px; }
+      .logo { width: 64px; height: 64px; }
+      .marca h1 { font-size: 1.5rem; }
+      .marca p { font-size: .84rem; }
       .faixa-confianca { flex-direction: column; gap: 6px; }
     }
   </style>
@@ -250,7 +252,7 @@
           <h2>1. Contato e horário</h2>
           <div class="row-2">
             <label>Seu nome <input id="nome" type="text" placeholder="Ex.: Mariana" /></label>
-            <label>Seu WhatsApp <input id="tel" type="tel" placeholder="(19) 99999-9999" /></label>
+            <label>Seu WhatsApp <input id="tel" type="tel" inputmode="numeric" placeholder="(19) 99999-9999" /></label>
           </div>
           <div class="row-3">
             <label>Data <input id="data" type="date" /></label>
@@ -353,10 +355,35 @@
     const $ = (id) => document.getElementById(id);
     const brl = (v) => v.toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
 
+    const hojeISO = new Date().toISOString().slice(0, 10);
+    $('data').min = hojeISO;
+
+    function formatarDataBR(iso) {
+      if (!iso) return 'A definir';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatarCEP(valor) {
+      const d = valor.replace(/\D/g, '').slice(0, 8);
+      return d.length > 5 ? `${d.slice(0, 5)}-${d.slice(5)}` : d;
+    }
+
+    function formatarTelefone(valor) {
+      const d = valor.replace(/\D/g, '').slice(0, 11);
+      if (d.length <= 2) return d;
+      if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+      if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+      return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+    }
+
     function atualizar() {
       const inicio = $('inicio').value, horas = +$('horas').value;
       const [h, m] = inicio.split(':').map(Number);
-      const fimH = h + horas, fim = `${String(fimH).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+      const fimH = h + horas;
+      const fim = fimH >= 24
+        ? `${String(fimH % 24).padStart(2,'0')}:${String(m).padStart(2,'0')} (dia seguinte)`
+        : `${String(fimH).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
       const extra = fimH > 18 || (fimH === 18 && m > 0);
       $('aviso-hora').style.display = extra ? 'block' : 'none';
 
@@ -388,13 +415,22 @@
       $('r-desc').textContent = `- ${brl(desc)}`;
       $('r-total').textContent = brl(total);
 
+      const endereco = [
+        $('tipo-local').value,
+        $('rua').value.trim(),
+        $('numero').value.trim(),
+        $('bairro').value.trim(),
+        $('cep').value.trim() ? `CEP ${$('cep').value.trim()}` : ''
+      ].filter(Boolean).join(' — ');
+
       const msg = [
         '*ESPUMAFEST — ORÇAMENTO*',
         `• Nome: ${$('nome').value.trim() || '-'}`,
         `• Tel: ${$('tel').value.trim() || '-'}`,
-        `• Data: ${$('data').value || 'A definir'}`,
+        `• Data: ${formatarDataBR($('data').value)}`,
         `• Horário: ${inicio} às ${fim} (${horas}h)${extra ? ' [APÓS 18H]' : ''}`,
-        `• Local: ${semLocal ? 'A definir' : `${$('tipo-local').value} — ${$('rua').value.trim()}, ${$('numero').value.trim()} - ${$('bairro').value.trim()} (${$('cep').value.trim()})`}`,
+        `• Local: ${semLocal ? 'A definir' : (endereco || '-')}`,
+        `• Monitor: ${mon > 0 ? `Sim (+${brl(mon)})` : 'Não'}`,
         `• Ref: ${$('ref').value.trim() || '-'}`,
         `• Obs: ${$('obs').value.trim() || '-'}`,
         `• Cupom: ${taxaDesc > 0 ? `${cupom} (-10%)` : (cupom || '-')}`,
@@ -407,12 +443,17 @@
       return msg;
     }
 
+    $('cep').addEventListener('input', (e) => { e.target.value = formatarCEP(e.target.value); });
+    $('tel').addEventListener('input', (e) => { e.target.value = formatarTelefone(e.target.value); });
+
     $('btn-cep').onclick = async () => {
       const cep = $('cep').value.replace(/\D/g, '');
       if (cep.length !== 8) return ($('status').textContent = 'CEP inválido.');
       $('status').textContent = 'Buscando...';
       try {
-        const d = await (await fetch(`https://viacep.com.br/ws/${cep}/json/`)).json();
+        const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+        if (!res.ok) throw new Error();
+        const d = await res.json();
         if (d.erro) return ($('status').textContent = 'CEP não encontrado.');
         $('rua').value = d.logradouro || $('rua').value;
         $('bairro').value = d.bairro || $('bairro').value;
