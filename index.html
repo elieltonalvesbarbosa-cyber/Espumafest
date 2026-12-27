@@ -3,871 +3,869 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Espumafest — Futebol de Sabão em Indaiatuba</title>
+  <title>Espumafest — Orçamento e Pré-Reserva de Futebol de Sabão</title>
   <style>
     :root {
-      --agua: #0284c7;
-      --agua-vibrante: #0ea5e9;
-      --agua-clara: #e0f7ff;
-      --agua-escura: #0c4a6e;
-      --amarelo: #facc15;
-      --amarelo-claro: #fef9c3;
-      --amarelo-borda: #eab308;
-      --fundo: #f3fbff;
-      --superficie: #ffffff;
-      --texto: #0f2942;
-      --muted: #4b657a;
-      --borda: #cde9f7;
-      --sombra: 0 14px 34px rgba(2, 132, 199, 0.10);
+      --luau-areia: #fdf6e7;
+      --luau-areia-2: #f7ebd2;
+      --luau-turquesa: #0e8a9d;
+      --luau-turquesa-escuro: #085f6e;
+      --luau-coral: #e86f52;
+      --luau-coral-escuro: #c85438;
+      --luau-sol: #f2b749;
+      --texto: #173038;
+      --muted: #4b656d;
+      --borda: #c8dfd9;
+      --branco: #ffffff;
+      --alerta-bg: #fff2eb;
+      --alerta-borda: #b84228;
+      --logo-bg: url('logo-espumafest.png');
     }
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
+      position: relative;
       margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 12% 0%, #cffafe 0%, transparent 42%),
-        radial-gradient(circle at 90% 12%, var(--amarelo-claro) 0%, transparent 38%),
-        var(--fundo);
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background-color: var(--luau-areia);
+      background-image: var(--logo-bg);
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover;
+      background-attachment: fixed;
       color: var(--texto);
       line-height: 1.5;
+      overflow-x: hidden;
     }
 
-    .hero {
-      background: linear-gradient(135deg, var(--agua-escura) 0%, var(--agua) 58%, var(--agua-vibrante) 100%);
-      color: #ffffff;
-      padding: 32px 20px 28px;
-      border-bottom: 5px solid var(--amarelo);
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(223, 244, 242, 0.82) 0%,
+        rgba(253, 246, 231, 0.78) 55%,
+        rgba(253, 246, 231, 0.68) 100%
+      );
+      pointer-events: none;
+      z-index: 0;
     }
 
-    .hero-inner {
-      max-width: 1020px;
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      background: linear-gradient(120deg, var(--luau-turquesa-escuro), var(--luau-turquesa));
+      color: var(--branco);
+      padding: 18px 16px;
+      border-bottom: 4px solid var(--luau-sol);
+    }
+
+    .wrap {
+      max-width: 1080px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 28px;
+    }
+
+    .topo {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
+      gap: 12px;
+    }
+
+    .marca-grupo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
     }
 
     .logo-box {
+      width: 56px;
+      height: 56px;
+      flex: 0 0 56px;
+      border-radius: 14px;
+      border: 2px dashed rgba(255, 232, 163, 0.9);
       background: rgba(255, 255, 255, 0.14);
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      border-radius: 20px;
-      padding: 10px;
-      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #fff6d6;
+      text-align: center;
     }
 
     .logo-box img {
-      width: 170px;
-      max-width: 100%;
-      height: auto;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
-      border-radius: 14px;
     }
 
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--amarelo);
-      color: #0f2942;
-      font-weight: 800;
-      font-size: 0.82rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+    .marca h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: 0.3px;
     }
 
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
-      line-height: 1.15;
-      font-weight: 900;
+    .marca h1 span {
+      color: #ffe29a;
     }
 
-    .hero p {
-      margin: 0 0 16px;
-      color: #e0f7ff;
-      max-width: 58ch;
-      font-size: 1rem;
+    .marca p {
+      margin: 3px 0 0;
+      color: #e6f9f7;
+      font-size: 0.9rem;
     }
 
-    .trust-bar {
+    .selos-topo {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
+      align-items: center;
     }
 
-    .trust-pill {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+    .selo-topo {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 232, 163, 0.85);
+      color: #fff6d6;
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-
-    main {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 32px 20px 64px;
-    }
-
-    .sec-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .sec-header h2 {
-      margin: 0;
-      font-size: 1.35rem;
-      color: var(--agua-escura);
-    }
-
-    .sec-header span {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .abas {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .aba {
-      border: 2px solid var(--agua-vibrante);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      background: var(--superficie);
-      color: var(--agua-escura);
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .aba:hover { transform: translateY(-1px); }
-
-    .aba.ativa {
-      background: var(--amarelo);
-      border-color: var(--amarelo-borda);
-      color: #0f2942;
-      box-shadow: 0 6px 16px rgba(234, 179, 8, 0.25);
-    }
-
-    .painel-card, .reserva-card {
-      background: var(--superficie);
-      border: 1px solid var(--borda);
-      border-top: 5px solid var(--agua-vibrante);
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: var(--sombra);
-      margin-bottom: 28px;
-    }
-
-    .atracao-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .status-badge {
-      display: inline-block;
-      background: var(--agua-clara);
-      color: var(--agua-escura);
-      border: 1px solid #7dd3fc;
-      font-weight: 800;
       font-size: 0.8rem;
-      padding: 4px 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .selo-disponivel {
+      background: #e9fbf2;
+      border: 1.5px solid #88d8b0;
+      color: #0b5e38;
+      padding: 6px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
     }
 
-    .atracao-grid h3 {
-      margin: 0 0 8px;
-      font-size: 1.45rem;
-      color: var(--texto);
+    .selo-qualidade {
+      background: #fff4d2;
+      border: 1.5px solid var(--luau-sol);
+      color: #6f4900;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
     }
 
-    .atracao-grid p {
-      margin: 0 0 14px;
-      color: var(--muted);
+    .confianca-barra {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+      padding-inline: 12px;
     }
 
-    .specs {
+    .confianca-item {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--borda);
+      border-left: 5px solid var(--luau-turquesa);
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 0.88rem;
+      box-shadow: 0 4px 14px rgba(8, 95, 110, 0.06);
+      backdrop-filter: blur(4px);
+    }
+
+    .confianca-item.qualidade {
+      border-left-color: var(--luau-sol);
+    }
+
+    .confianca-item strong {
+      display: block;
+      color: var(--luau-turquesa-escuro);
+      margin-bottom: 2px;
+    }
+
+    .grid-principal {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+      padding: 0 12px 42px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-principal { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid var(--borda);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(8, 95, 110, 0.08);
+      backdrop-filter: blur(4px);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--luau-areia-2);
+      font-size: 1.08rem;
+      color: var(--luau-turquesa-escuro);
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
     }
 
-    .spec {
-      background: #f8fdff;
-      border: 1px solid var(--borda);
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--agua-escura);
+    .badge-luau {
+      background: #e3f6f4;
+      color: var(--luau-turquesa-escuro);
+      border: 1px solid #9fd5cf;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
     }
 
-    .requisitos-box {
-      background: var(--amarelo-claro);
-      border: 1px solid #fde047;
-      border-radius: 16px;
-      padding: 18px 20px;
+    .aviso-local {
+      background: rgba(247, 235, 210, 0.92);
+      border: 1.5px solid #eccb8a;
+      border-left: 5px solid var(--luau-sol);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.89rem;
+      margin-bottom: 12px;
     }
 
-    .requisitos-box h4 {
-      margin: 0 0 10px;
-      font-size: 0.98rem;
-      color: #422006;
-    }
-
-    .requisitos-box ul {
-      margin: 0;
-      padding-left: 18px;
-      color: #422006;
-      font-size: 0.92rem;
-    }
-
-    .requisitos-box li + li { margin-top: 6px; }
-
-    .reserva-layout {
+    .row-2 {
       display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 24px;
-      align-items: start;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
 
-    .form-grid {
+    .row-3 {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
     }
 
-    .campo-full { grid-column: 1 / -1; }
+    @media (max-width: 640px) {
+      .row-2, .row-3 { grid-template-columns: 1fr; gap: 0; }
+    }
 
     label {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      display: block;
       font-size: 0.9rem;
       font-weight: 700;
       color: var(--texto);
+      margin-bottom: 12px;
     }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
-      padding: 12px 13px;
+      margin-top: 5px;
+      padding: 11px 12px;
+      border: 1.5px solid var(--borda);
       border-radius: 12px;
-      border: 1.5px solid #93c5fd;
-      background: #f9feff;
+      background: rgba(252, 255, 254, 0.96);
       color: var(--texto);
-      font-size: 0.98rem;
+      font-size: 16px;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      border-color: var(--luau-turquesa);
+      box-shadow: 0 0 0 3px rgba(14, 138, 157, 0.16);
     }
 
-    input:focus, select:focus {
-      border-color: var(--agua);
-      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
-      background: #ffffff;
+    .check-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(242, 251, 250, 0.94);
+      border: 1.5px solid var(--borda);
+      border-radius: 12px;
+      padding: 12px 13px;
+      margin-top: 4px;
+      margin-bottom: 12px;
+      cursor: pointer;
     }
 
-    .cupom-row {
+    .check-box input[type="checkbox"] {
+      width: auto;
+      margin: 3px 0 0;
+      transform: scale(1.25);
+      accent-color: var(--luau-turquesa);
+      flex: 0 0 auto;
+    }
+
+    .cep-linha {
       display: flex;
       gap: 8px;
-      align-items: stretch;
+      align-items: flex-start;
     }
 
-    .cupom-row input {
-      flex: 1;
-      text-transform: uppercase;
-    }
+    .cep-linha > div { flex: 1; min-width: 0; }
 
-    .btn-cupom {
-      padding: 0 16px;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 14px;
+      border: none;
       border-radius: 12px;
-      border: 1.5px solid var(--agua);
-      background: var(--agua-clara);
-      color: var(--agua-escura);
       font-weight: 800;
+      font-size: 0.96rem;
       cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s ease, color 0.15s ease;
+      text-decoration: none;
+      transition: transform 0.1s ease, background 0.15s ease;
     }
 
-    .btn-cupom:hover {
-      background: var(--agua);
-      color: #ffffff;
+    .btn:active { transform: scale(0.99); }
+
+    .btn-primario {
+      background: var(--luau-coral);
+      color: var(--branco);
     }
 
-    .cupom-status {
-      margin-top: 6px;
+    .btn-primario:hover { background: var(--luau-coral-escuro); }
+
+    .btn-turquesa {
+      background: var(--luau-turquesa);
+      color: var(--branco);
+    }
+
+    .btn-turquesa:hover { background: var(--luau-turquesa-escuro); }
+
+    .btn-claro {
+      background: var(--luau-areia-2);
+      color: var(--texto);
+      border: 1.5px solid #e2c58d;
+    }
+
+    .btn-claro:hover { background: #f0dfb9; }
+
+    .btn-secundario-wpp {
+      background: transparent;
+      color: var(--muted);
+      border: 1.5px dashed var(--borda);
+      min-height: 40px;
       font-size: 0.84rem;
       font-weight: 700;
     }
 
-    .cupom-ok { color: #0f766e; }
-    .cupom-erro { color: #b91c1c; }
-
-    .resumo-box {
-      background: linear-gradient(180deg, var(--agua-clara) 0%, #f8fdff 100%);
-      border: 2px solid var(--agua-vibrante);
-      border-radius: 18px;
-      padding: 22px;
+    .btn-secundario-wpp:hover {
+      background: rgba(242, 251, 250, 0.85);
+      color: var(--luau-turquesa-escuro);
     }
 
-    .resumo-box h3 {
-      margin: 0 0 14px;
-      font-size: 1.1rem;
-      color: var(--agua-escura);
+    .btn-cep {
+      width: auto;
+      white-space: nowrap;
+      margin-top: 27px;
+      padding: 11px 14px;
     }
 
-    .linha {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 0;
-      font-size: 0.96rem;
-      color: var(--texto);
+    .atalho-resumo {
+      display: none;
+      margin-bottom: 14px;
     }
 
-    .linha + .linha { border-top: 1px dashed #93c5fd; }
-
-    .linha.desconto {
-      color: #0f766e;
-      font-weight: 800;
-    }
-
-    .linha.total {
-      margin-top: 6px;
-      padding-top: 14px;
-      border-top: 2px solid var(--agua);
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: var(--agua-escura);
-    }
-
-    .btn-enviar {
-      width: 100%;
-      margin-top: 16px;
-      padding: 14px 18px;
+    .alerta {
+      background: var(--alerta-bg);
+      border: 1.5px solid #f0b2a1;
+      border-left: 5px solid var(--alerta-borda);
       border-radius: 12px;
-      border: 2px solid var(--amarelo-borda);
-      background: var(--amarelo);
-      color: #0f2942;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
-    }
-
-    .btn-enviar:hover {
-      background: var(--agua);
-      border-color: var(--agua-escura);
-      color: #ffffff;
-      transform: translateY(-1px);
-    }
-
-    .acoes-pos-envio {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #ffffff;
-      border: 1.5px solid var(--agua-vibrante);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .acoes-pos-envio span {
+      color: var(--alerta-borda);
+      padding: 10px 12px;
       font-size: 0.88rem;
       font-weight: 700;
-      color: var(--agua-escura);
+      margin-top: 6px;
+      display: none;
     }
 
-    .acoes-botoes {
+    .resumo-sticky {
+      position: sticky;
+      top: 16px;
+    }
+
+    .linha-resumo {
       display: flex;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--borda);
+      font-size: 0.92rem;
+    }
+
+    .linha-resumo.total {
+      border-bottom: none;
+      border-top: 2px solid var(--luau-turquesa);
+      margin-top: 8px;
+      margin-bottom: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 1.06rem;
+      font-weight: 900;
+      background: #e6f6f4;
+      color: var(--luau-turquesa-escuro);
+    }
+
+    .acoes-wpp {
+      display: grid;
       gap: 8px;
     }
 
-    .btn-secundario,
-    .btn-copiar {
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1.5px solid var(--agua);
-    }
-
-    .btn-secundario {
-      background: var(--agua-clara);
-      color: var(--agua-escura);
-    }
-
-    .btn-copiar {
-      background: var(--amarelo-claro);
-      border-color: var(--amarelo-borda);
-      color: var(--texto);
-    }
-
-    .nota {
-      margin: 12px 0 0;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .duvidas-box {
-      background: linear-gradient(90deg, var(--agua-clara) 0%, var(--amarelo-claro) 100%);
-      border: 2px solid var(--agua-vibrante);
-      border-radius: 18px;
-      padding: 20px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    .duvidas-box h3 {
-      margin: 0 0 4px;
-      font-size: 1.08rem;
-      color: var(--agua-escura);
-    }
-
-    .duvidas-box p {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--texto);
-    }
-
-    .btn-whats-sec {
-      display: inline-block;
-      padding: 12px 18px;
-      border-radius: 12px;
-      background: var(--agua);
-      border: 2px solid var(--agua-escura);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 800;
-      white-space: nowrap;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .btn-whats-sec:hover {
-      background: var(--amarelo);
-      border-color: var(--amarelo-borda);
-      color: #0f2942;
-    }
-
-    footer {
-      text-align: center;
-      padding: 24px 16px 36px;
-      color: var(--muted);
-      font-size: 0.88rem;
-      border-top: 1px solid var(--borda);
+    .status-msg {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--luau-turquesa-escuro);
+      min-height: 20px;
     }
 
     .oculto { display: none; }
 
-    @media (max-width: 820px) {
-      .hero-inner { grid-template-columns: 1fr; text-align: center; }
-      .logo-box { margin: 0 auto; }
-      .trust-bar { justify-content: center; }
-      .atracao-grid, .reserva-layout { grid-template-columns: 1fr; }
+    footer {
+      background: rgba(247, 235, 210, 0.92);
+      color: var(--muted);
+      border-top: 3px solid var(--luau-sol);
+      padding: 18px 16px;
+      font-size: 0.86rem;
+      backdrop-filter: blur(4px);
     }
 
-    @media (max-width: 560px) {
-      .form-grid { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      body { background-attachment: scroll; }
+      .resumo-sticky { position: static; }
+      .atalho-resumo { display: block; }
+    }
+
+    @media (max-width: 540px) {
+      header { padding: 14px 12px; }
+      .logo-box { width: 48px; height: 48px; flex-basis: 48px; border-radius: 12px; }
+      .marca h1 { font-size: 1.35rem; }
+      .marca p { font-size: 0.82rem; }
+      .selo-topo, .selo-disponivel, .selo-qualidade { font-size: 0.74rem; padding: 5px 10px; }
+      .card { padding: 15px; border-radius: 16px; }
+      .cep-linha { flex-direction: column; align-items: stretch; gap: 0; }
+      .btn-cep { width: 100%; margin-top: 0; margin-bottom: 12px; }
     }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="logo-box">
-        <img
-          src="futebol-sabao.jpg"
-          alt="Espumafest — Futebol de Sabão Indaiatuba"
-        />
-      </div>
-      <div>
-        <div class="hero-kicker">Espumafest • Indaiatuba e Região</div>
-        <h1>Futebol de Sabão para festas e eventos</h1>
-        <p>
-          Atendimento direto com montagem, retirada e pré-reserva online sem burocracia.
-        </p>
-        <div class="trust-bar">
-          <span class="trust-pill">Frete inicial R$ 0,00</span>
-          <span class="trust-pill">Orçamento por hora</span>
-          <span class="trust-pill">Confirmação via WhatsApp</span>
+  <header>
+    <div class="wrap topo">
+      <div class="marca-grupo">
+        <div class="logo-box" aria-label="Logo da Espumafest">
+          <img src="logo-espumafest.png" alt="Logo Espumafest" onerror="this.style.display='none'; this.parentNode.textContent='LOGO'" />
         </div>
+        <div class="marca">
+          <h1>Espuma<span>fest</span></h1>
+          <p>Futebol de Sabão • Indaiatuba e Região • 09h às 18h</p>
+        </div>
+      </div>
+      <div class="selos-topo">
+        <div class="selo-disponivel">Futebol de Sabão disponível</div>
+        <div class="selo-qualidade">Qualidade garantida • Higienizado</div>
+        <div class="selo-topo">Sem pagamento no site</div>
       </div>
     </div>
   </header>
 
-  <main>
-    <div class="sec-header">
-      <h2>Brinquedos disponíveis</h2>
-      <span>Estrutura pronta para novos itens</span>
-    </div>
+  <main class="wrap">
+    <section class="confianca-barra" aria-label="Garantias e transparência">
+      <div class="confianca-item qualidade">
+        <strong>Padrão de qualidade Espumafest</strong>
+        Brinquedo revisado, higienizado e montagem acompanhada pela equipe.
+      </div>
+      <div class="confianca-item">
+        <strong>0% de cobrança online</strong>
+        Não pedimos cartão, senha, Pix antecipado ou dados bancários neste formulário.
+      </div>
+      <div class="confianca-item">
+        <strong>Uso exclusivo do orçamento</strong>
+        Os dados servem apenas para calcular rota/montagem e abrir o orçamento no WhatsApp.
+      </div>
+      <div class="confianca-item">
+        <strong>Envio direto no WhatsApp</strong>
+        Você envia os dados preenchidos direto para a equipe sem cobrança no site.
+      </div>
+    </section>
 
-    <nav class="abas" aria-label="Brinquedos disponíveis">
-      <button class="aba ativa" data-aba="futebol">Futebol de Sabão</button>
-    </nav>
-
-    <section class="painel-card" data-categoria="futebol">
-      <div class="atracao-grid">
-        <div>
-          <span class="status-badge">Disponível para pré-reserva</span>
-          <h3>Futebol de Sabão</h3>
-          <p>
-            Atração principal da Espumafest para aniversários, confraternizações, escolas e condomínios.
-          </p>
-          <div class="specs">
-            <span class="spec">Pacotes de 3h a 8h</span>
-            <span class="spec">Indaiatuba e vizinhança</span>
-            <span class="spec">Suporte na montagem</span>
+    <div class="grid-principal">
+      <form id="form-orcamento" novalidate>
+        <section class="card">
+          <h2>1. Dados de contato <span class="badge-luau">Orçamento</span></h2>
+          <div class="row-2">
+            <label>
+              Seu nome
+              <input type="text" id="nome" placeholder="Ex.: Mariana Souza" required />
+            </label>
+            <label>
+              Seu WhatsApp (opcional)
+              <input type="tel" id="telefone-cliente" placeholder="(19) 99999-9999" />
+            </label>
           </div>
+        </section>
+
+        <section class="card">
+          <h2>2. Data e horário (09h às 18h) <span class="badge-luau">Expediente</span></h2>
+          <div class="row-3">
+            <label>
+              Data do evento
+              <input type="date" id="data-evento" required />
+            </label>
+            <label>
+              Início (09h–18h)
+              <select id="hora-inicio">
+                <option value="09:00" selected>09:00</option>
+                <option value="10:00">10:00</option>
+                <option value="11:00">11:00</option>
+                <option value="12:00">12:00</option>
+                <option value="13:00">13:00</option>
+                <option value="14:00">14:00</option>
+                <option value="15:00">15:00</option>
+                <option value="16:00">16:00</option>
+                <option value="17:00">17:00</option>
+              </select>
+            </label>
+            <label>
+              Quantidade de horas
+              <select id="horas">
+                <option value="3" selected>3 horas (R$ 450)</option>
+                <option value="4">4 horas (R$ 550)</option>
+                <option value="5">5 horas (R$ 640)</option>
+                <option value="6">6 horas (R$ 720)</option>
+                <option value="7">7 horas (R$ 800)</option>
+                <option value="8">8 horas (R$ 880)</option>
+              </select>
+            </label>
+          </div>
+          <div id="alerta-expediente" class="alerta">
+            Atenção: o horário final ultrapassa o expediente das 18h. A confirmação de hora extra depende da equipe no WhatsApp.
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>3. Local do evento <span class="badge-luau">Não é endereço pessoal</span></h2>
+
+          <div class="aviso-local">
+            <strong>Importante:</strong> o endereço abaixo <strong>não precisa ser o seu endereço particular</strong>. Informe o local onde o brinquedo será montado (salão, condomínio, chácara, casa de terceiros etc.).
+          </div>
+
+          <div id="bloco-local">
+            <div class="row-2">
+              <label>
+                Tipo de local do evento
+                <select id="tipo-local">
+                  <option value="Casa / Residência">Casa / Residência</option>
+                  <option value="Condomínio">Condomínio</option>
+                  <option value="Chácara / Sítio">Chácara / Sítio</option>
+                  <option value="Salão de festas">Salão de festas</option>
+                  <option value="Escola / Creche">Escola / Creche</option>
+                  <option value="Empresa / Área comercial">Empresa / Área comercial</option>
+                  <option value="Praça / Espaço público">Praça / Espaço público</option>
+                </select>
+              </label>
+
+              <div class="cep-linha">
+                <div>
+                  <label>
+                    CEP do local
+                    <input type="text" id="cep" inputmode="numeric" maxlength="9" placeholder="13330-000" />
+                  </label>
+                </div>
+                <button type="button" id="btn-cep" class="btn btn-turquesa btn-cep">Buscar CEP</button>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <label>
+                Rua / Logradouro
+                <input type="text" id="rua" placeholder="Ex.: Av. Presidente Kennedy" />
+              </label>
+              <label>
+                Bairro
+                <input type="text" id="bairro" placeholder="Ex.: Cidade Nova" />
+              </label>
+            </div>
+
+            <div class="row-2">
+              <label>
+                Número da casa / espaço
+                <input type="text" id="numero" placeholder="Ex.: 420 ou S/N" />
+              </label>
+              <label>
+                Ponto de referência
+                <input type="text" id="referencia" placeholder="Ex.: Em frente à padaria / portão azul" />
+              </label>
+            </div>
+          </div>
+
+          <label class="check-box">
+            <input type="checkbox" id="sem-local" />
+            <span>
+              <strong>Ainda não tenho o local do evento</strong> — quero apenas receber o orçamento inicial (dispensa CEP, rua, bairro e número por enquanto).
+            </span>
+          </label>
+
+          <label>
+            Observações de montagem / acesso (opcional)
+            <textarea id="obs" rows="2" placeholder="Ex.: gramado nivelado, precisa de extensão, portão exige autorização..."></textarea>
+          </label>
+        </section>
+
+        <section class="card">
+          <h2>4. Adicionais e cupom <span class="badge-luau">Opcional</span></h2>
+          <div class="row-2">
+            <label>
+              Monitor / Operador
+              <select id="monitor">
+                <option value="0" selected>Sem monitor adicional (R$ 0)</option>
+                <option value="100">Com monitor incluso (+ R$ 100)</option>
+              </select>
+            </label>
+            <label>
+              Cupom de desconto
+              <input type="text" id="cupom" placeholder="Ex.: ESPUMA10 (10% off)" />
+            </label>
+          </div>
+        </section>
+
+        <div class="atalho-resumo">
+          <a href="#resumo-orcamento" class="btn btn-primario">Ir para o orçamento e WhatsApp</a>
+        </div>
+      </form>
+
+      <aside id="resumo-orcamento" class="card resumo-sticky">
+        <h2>Resumo do orçamento <span class="badge-luau">WhatsApp</span></h2>
+
+        <div class="linha-resumo">
+          <span>Brinquedo</span>
+          <strong>Futebol de Sabão (disponível)</strong>
+        </div>
+        <div class="linha-resumo">
+          <span>Qualidade</span>
+          <strong>Revisado e higienizado</strong>
+        </div>
+        <div class="linha-resumo">
+          <span>Horário previsto</span>
+          <strong id="res-horario">09:00 às 12:00 (3h)</strong>
+        </div>
+        <div class="linha-resumo">
+          <span>Local do evento</span>
+          <strong id="res-local">Casa / Residência</strong>
+        </div>
+        <div class="linha-resumo">
+          <span>Pacote base</span>
+          <strong id="res-pacote">R$ 450,00</strong>
+        </div>
+        <div class="linha-resumo">
+          <span>Monitor</span>
+          <strong id="res-monitor">R$ 0,00</strong>
+        </div>
+        <div class="linha-resumo">
+          <span>Desconto</span>
+          <strong id="res-desconto">R$ 0,00</strong>
+        </div>
+        <div class="linha-resumo total">
+          <span>Estimativa total</span>
+          <span id="res-total">R$ 450,00</span>
         </div>
 
-        <aside class="requisitos-box">
-          <h4>Pré-requisitos do local</h4>
-          <ul>
-            <li>Área plana, limpa e sem objetos cortantes ou fios baixos.</li>
-            <li>Ponto de energia compatível próximo ao inflável.</li>
-            <li>Acesso livre para veículo de entrega e retirada.</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <section class="reserva-card" aria-label="Pré-reserva">
-      <div class="sec-header">
-        <h2>Pré-reserva</h2>
-        <span>Preencha os dados para calcular o total</span>
-      </div>
-
-      <div class="reserva-layout">
-        <form id="form-reserva" class="form-grid">
-          <label class="campo-full">
-            Nome completo do cliente
-            <input type="text" id="nome" placeholder="Ex.: Mariana Almeida" required />
-          </label>
-
-          <label>
-            Cidade / Região
-            <select id="cidade-regiao" required>
-              <option value="Indaiatuba — Centro / Jardim Pompéia" selected>Indaiatuba — Centro / Jd. Pompéia</option>
-              <option value="Indaiatuba — Cidade Nova / Morada do Sol">Indaiatuba — Cidade Nova / Morada do Sol</option>
-              <option value="Indaiatuba — Itaici / Condomínios">Indaiatuba — Itaici / Condomínios</option>
-              <option value="Itu (região próxima)">Itu (região próxima)</option>
-              <option value="Salto (região próxima)">Salto (região próxima)</option>
-              <option value="Campinas (região próxima)">Campinas (região próxima)</option>
-              <option value="Monte Mor / Elias Fausto">Monte Mor / Elias Fausto</option>
-            </select>
-          </label>
-
-          <label>
-            Bairro / Ponto de referência
-            <input type="text" id="bairro" placeholder="Ex.: Parque Ecológico" />
-          </label>
-
-          <label>
-            Data do evento
-            <input type="date" id="data" required />
-          </label>
-
-          <label>
-            Quantidade de horas
-            <select id="horas">
-              <option value="3" selected>3 horas</option>
-              <option value="4">4 horas</option>
-              <option value="5">5 horas</option>
-              <option value="6">6 horas</option>
-              <option value="8">8 horas</option>
-            </select>
-          </label>
-
-          <label class="campo-full">
-            Cupom promocional (10% off)
-            <div class="cupom-row">
-              <input
-                type="text"
-                id="cupom"
-                placeholder="Digite seu cupom"
-                autocomplete="off"
-              />
-              <button type="button" id="btn-aplicar-cupom" class="btn-cupom">
-                Aplicar
-              </button>
-            </div>
-            <span id="cupom-status" class="cupom-status oculto"></span>
-          </label>
-        </form>
-
-        <aside class="resumo-box">
-          <h3>Resumo da pré-reserva</h3>
-          <div class="linha">
-            <span>Subtotal (<strong id="label-horas">3h</strong>)</span>
-            <strong id="subtotal-valor">R$ 0,00</strong>
-          </div>
-          <div id="linha-desconto" class="linha desconto oculto">
-            <span>Desconto 10% (<strong id="label-cupom"></strong>)</span>
-            <strong id="desconto-valor">- R$ 0,00</strong>
-          </div>
-          <div class="linha">
-            <span>Frete</span>
-            <strong id="frete-valor">R$ 0,00</strong>
-          </div>
-          <div class="linha total">
-            <span>Total</span>
-            <span id="total-valor">R$ 0,00</span>
-          </div>
-
-          <button type="submit" form="form-reserva" class="btn-enviar">
-            Enviar pré-reserva no WhatsApp
+        <div class="acoes-wpp">
+          <a id="link-wpp-1" class="btn btn-primario" target="_blank" rel="noopener noreferrer">
+            Enviar orçamento no WhatsApp
+          </a>
+          <button type="button" id="btn-copiar" class="btn btn-claro">
+            Copiar orçamento
           </button>
+          <a id="link-wpp-2" class="btn btn-secundario-wpp" target="_blank" rel="noopener noreferrer">
+            Segundo WhatsApp (opcional)
+          </a>
+        </div>
 
-          <div id="acoes-segundo-contato" class="acoes-pos-envio oculto">
-            <span>Pré-reserva gerada para os 2 contatos:</span>
-            <div class="acoes-botoes">
-              <a
-                id="btn-whats-contato-2"
-                class="btn-secundario"
-                href="#"
-                target="_blank"
-                rel="noopener"
-              >
-                Enviar para (19) 98102-0577
-              </a>
-              <button type="button" id="btn-copiar-reserva" class="btn-copiar">
-                Copiar texto
-              </button>
-            </div>
-          </div>
-
-          <p class="nota">
-            Pré-reserva sujeita à confirmação de agenda e condições do local. Envio principal para (19) 99608-4100 e atalho para (19) 98102-0577.
-          </p>
-        </aside>
-      </div>
-    </section>
-
-    <section class="duvidas-box" aria-label="Tira-dúvidas e requisitos via WhatsApp">
-      <div>
-        <h3>Continuamos: tira-dúvidas e requisitos via WhatsApp</h3>
-        <p>Ficou com dúvida sobre espaço, energia, montagem ou datas em Indaiatuba? Fale direto com a equipe.</p>
-      </div>
-      <a
-        id="btn-duvidas-whats"
-        class="btn-whats-sec"
-        href="https://wa.me/5519996084100?text=Ol%C3%A1%2C%20Espumafest!%20Gostaria%20de%20tirar%20d%C3%BAvidas%20e%20confirmar%20os%20requisitos%20do%20Futebol%20de%20Sab%C3%A3o."
-        target="_blank"
-        rel="noopener"
-      >
-        Tirar dúvidas no WhatsApp
-      </a>
-    </section>
+        <div id="status-msg" class="status-msg" role="status"></div>
+      </aside>
+    </div>
   </main>
 
   <footer>
-    Espumafest • Indaiatuba, SP — Locação de Futebol de Sabão
+    <div class="wrap">
+      <strong>Espumafest</strong> — Qualidade garantida • Brinquedo Futebol de Sabão disponível • Atendimento das 09h às 18h • Contatos oficiais: (19) 99608-4100 e (19) 98102-0577 • Sem cobrança online no site.
+    </div>
   </footer>
 
   <script>
-    const PRECOS_POR_HORA = {
+    const WPP_1 = '5519996084100';
+    const WPP_2 = '5519981020577';
+
+    const TABELA_HORAS = {
       3: 450,
       4: 550,
-      5: 650,
-      6: 750,
-      8: 920,
+      5: 640,
+      6: 720,
+      7: 800,
+      8: 880
     };
 
-    const FRETE_PADRAO = 0;
+    const el = (id) => document.getElementById(id);
+    const fmtBRL = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-    const CUPONS_10_OFF = [];
-    const DESCONTO_PERCENTUAL = 0.1;
-
-    const WHATSAPP_CONTATOS = {
-      principal: '5519996084100',
-      secundario: '5519981020577',
-    };
-
-    const inputData = document.getElementById('data');
-    const selectHoras = document.getElementById('horas');
-    const labelHoras = document.getElementById('label-horas');
-    const subtotalEl = document.getElementById('subtotal-valor');
-    const linhaDesconto = document.getElementById('linha-desconto');
-    const labelCupom = document.getElementById('label-cupom');
-    const descontoEl = document.getElementById('desconto-valor');
-    const freteEl = document.getElementById('frete-valor');
-    const totalEl = document.getElementById('total-valor');
-    const inputCupom = document.getElementById('cupom');
-    const btnAplicarCupom = document.getElementById('btn-aplicar-cupom');
-    const cupomStatus = document.getElementById('cupom-status');
-    const form = document.getElementById('form-reserva');
-    const boxSegundoContato = document.getElementById('acoes-segundo-contato');
-    const btnContato2 = document.getElementById('btn-whats-contato-2');
-    const btnCopiar = document.getElementById('btn-copiar-reserva');
-    const btnDuvidas = document.getElementById('btn-duvidas-whats');
-    let ultimaMensagemReserva = '';
-    let cupomAplicado = null;
-
-    const hoje = new Date().toISOString().split('T')[0];
-    inputData.min = hoje;
-    inputData.value = hoje;
-
-    if (btnDuvidas) {
-      const msgDuvidas =
-        'Olá, Espumafest! Gostaria de tirar dúvidas e confirmar os requisitos do Futebol de Sabão.';
-      btnDuvidas.href = `https://wa.me/${WHATSAPP_CONTATOS.principal}?text=${encodeURIComponent(msgDuvidas)}`;
+    function calcularHorario() {
+      const inicio = el('hora-inicio').value;
+      const horas = Number(el('horas').value);
+      const [h, m] = inicio.split(':').map(Number);
+      const fimH = h + horas;
+      const fimStr = `${String(fimH).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      const passaExpediente = fimH > 18 || (fimH === 18 && m > 0);
+      el('alerta-expediente').style.display = passaExpediente ? 'block' : 'none';
+      return { inicio, fimStr, horas, passaExpediente };
     }
 
-    function formatarMoeda(valor) {
-      return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
+    function montarMensagem() {
+      const nome = el('nome').value.trim() || 'Não informado';
+      const telCliente = el('telefone-cliente').value.trim() || 'Não informado';
+      const dataEvento = el('data-evento').value || 'A definir';
+      const { inicio, fimStr, horas, passaExpediente } = calcularHorario();
 
-    function calcularValores() {
-      const horas = Number(selectHoras.value);
-      const subtotal = PRECOS_POR_HORA[horas] ?? 0;
-      const desconto = cupomAplicado ? subtotal * DESCONTO_PERCENTUAL : 0;
-      const frete = FRETE_PADRAO;
-      const total = subtotal - desconto + frete;
+      const semLocal = el('sem-local').checked;
+      const tipoLocal = semLocal ? 'Ainda não definido (apenas orçamento inicial)' : el('tipo-local').value;
+      const cep = el('cep').value.trim() || '-';
+      const rua = el('rua').value.trim() || '-';
+      const bairro = el('bairro').value.trim() || '-';
+      const numero = el('numero').value.trim() || '-';
+      const ref = el('referencia').value.trim() || '-';
+      const obs = el('obs').value.trim() || 'Nenhuma';
 
-      labelHoras.textContent = `${horas}h`;
-      subtotalEl.textContent = formatarMoeda(subtotal);
+      const base = TABELA_HORAS[horas] || 450;
+      const monitor = Number(el('monitor').value) || 0;
+      const subtotal = base + monitor;
+      const cupom = el('cupom').value.trim().toUpperCase();
+      const desconto = cupom === 'ESPUMA10' ? subtotal * 0.1 : 0;
+      const total = subtotal - desconto;
 
-      if (cupomAplicado) {
-        linhaDesconto.classList.remove('oculto');
-        labelCupom.textContent = cupomAplicado;
-        descontoEl.textContent = `- ${formatarMoeda(desconto)}`;
-      } else {
-        linhaDesconto.classList.add('oculto');
+      el('res-horario').textContent = `${inicio} às ${fimStr} (${horas}h)`;
+      el('res-local').textContent = semLocal ? 'Ainda não definido' : tipoLocal;
+      el('res-pacote').textContent = fmtBRL(base);
+      el('res-monitor').textContent = fmtBRL(monitor);
+      el('res-desconto').textContent = `- ${fmtBRL(desconto)}`;
+      el('res-total').textContent = fmtBRL(total);
+
+      const linhas = [
+        '*ESPUMAFEST — ORÇAMENTO / PRÉ-RESERVA*',
+        '_(Sem pagamento no site — confirmação via WhatsApp)_',
+        '',
+        '• Brinquedo: Futebol de Sabão (disponível)',
+        '• Qualidade: Revisado e higienizado',
+        `• Nome: ${nome}`,
+        `• WhatsApp do cliente: ${telCliente}`,
+        `• Data: ${dataEvento}`,
+        `• Horário (09h–18h): ${inicio} às ${fimStr} (${horas}h)${passaExpediente ? ' [AVISO: após 18h]' : ''}`,
+        `• Local do evento: ${tipoLocal}`
+      ];
+
+      if (!semLocal) {
+        linhas.push(
+          `• Endereço do evento (não residencial): ${rua}, nº ${numero} — ${bairro} (CEP ${cep})`,
+          `• Ponto de referência: ${ref}`
+        );
       }
 
-      freteEl.textContent = formatarMoeda(frete);
-      totalEl.textContent = formatarMoeda(total);
-
-      return { horas, subtotal, desconto, frete, total };
-    }
-
-    function aplicarCupom() {
-      const codigo = inputCupom.value.trim().toUpperCase();
-      cupomStatus.classList.remove('oculto', 'cupom-ok', 'cupom-erro');
-
-      if (!codigo) {
-        cupomAplicado = null;
-        cupomStatus.textContent = 'Cupom removido.';
-        cupomStatus.classList.add('cupom-ok');
-        calcularValores();
-        return;
-      }
-
-      if (!CUPONS_10_OFF.includes(codigo)) {
-        cupomAplicado = null;
-        cupomStatus.textContent = 'Cupom inválido. Use um cupom ativo de 10% off.';
-        cupomStatus.classList.add('cupom-erro');
-        calcularValores();
-        return;
-      }
-
-      cupomAplicado = codigo;
-      cupomStatus.textContent = `Cupom ${codigo} aplicado: 10% off.`;
-      cupomStatus.classList.add('cupom-ok');
-      calcularValores();
-    }
-
-    btnAplicarCupom?.addEventListener('click', aplicarCupom);
-    inputCupom?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        aplicarCupom();
-      }
-    });
-
-    selectHoras.addEventListener('change', calcularValores);
-    calcularValores();
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nome = document.getElementById('nome').value.trim();
-      const cidadeRegiao = document.getElementById('cidade-regiao').value;
-      const bairro = document.getElementById('bairro').value.trim();
-      const data = inputData.value;
-      const { horas, subtotal, desconto, frete, total } = calcularValores();
-      const localTexto = bairro ? `${cidadeRegiao} — ${bairro}` : cidadeRegiao;
-
-      const mensagem = [
-        'Olá, Espumafest! Segue minha pré-reserva:',
-        '• Brinquedo: Futebol de Sabão',
-        `• Cliente: ${nome}`,
-        `• Local/Região: ${localTexto}`,
-        `• Data: ${data.split('-').reverse().join('/')}`,
-        `• Duração: ${horas}h`,
-        `• Subtotal: ${formatarMoeda(subtotal)}`,
-        ...(cupomAplicado
-          ? [`• Cupom (${cupomAplicado} — 10% off): - ${formatarMoeda(desconto)}`]
-          : []),
-        `• Frete: ${formatarMoeda(frete)}`,
-        `• Total: ${formatarMoeda(total)}`,
-      ].join('\n');
-
-      ultimaMensagemReserva = mensagem;
-      const codificada = encodeURIComponent(mensagem);
-
-      window.open(
-        `https://wa.me/${WHATSAPP_CONTATOS.principal}?text=${codificada}`,
-        '_blank',
-        'noopener'
+      linhas.push(
+        `• Observações: ${obs}`,
+        `• Monitor: ${fmtBRL(monitor)}`,
+        `• Cupom: ${cupom || 'Nenhum'}`,
+        `• Estimativa total: *${fmtBRL(total)}*`
       );
 
-      if (btnContato2 && boxSegundoContato) {
-        btnContato2.href = `https://wa.me/${WHATSAPP_CONTATOS.secundario}?text=${codificada}`;
-        boxSegundoContato.classList.remove('oculto');
-      }
-    });
+      const texto = linhas.join('\n');
+      const encoded = encodeURIComponent(texto);
+      el('link-wpp-1').href = `https://wa.me/${WPP_1}?text=${encoded}`;
+      el('link-wpp-2').href = `https://wa.me/${WPP_2}?text=${encoded}`;
 
-    btnCopiar?.addEventListener('click', async () => {
-      if (!ultimaMensagemReserva) return;
+      return texto;
+    }
+
+    function alternarLocal() {
+      const semLocal = el('sem-local').checked;
+      el('bloco-local').classList.toggle('oculto', semLocal);
+      montarMensagem();
+    }
+
+    async function buscarCep() {
+      const cepLimpo = el('cep').value.replace(/\D/g, '');
+      if (cepLimpo.length !== 8) {
+        el('status-msg').textContent = 'Digite um CEP válido com 8 dígitos.';
+        return;
+      }
+      el('status-msg').textContent = 'Buscando CEP...';
       try {
-        await navigator.clipboard.writeText(ultimaMensagemReserva);
-        btnCopiar.textContent = 'Copiado!';
-        setTimeout(() => {
-          btnCopiar.textContent = 'Copiar texto';
-        }, 1800);
+        const res = await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`);
+        const data = await res.json();
+        if (data.erro) {
+          el('status-msg').textContent = 'CEP não encontrado. Preencha rua e bairro manualmente.';
+          return;
+        }
+        el('rua').value = data.logradouro || el('rua').value;
+        el('bairro').value = data.bairro || el('bairro').value;
+        el('status-msg').textContent = 'Endereço do evento preenchido pelo CEP.';
+        montarMensagem();
       } catch {
-        btnCopiar.textContent = 'Selecione no WhatsApp';
+        el('status-msg').textContent = 'Não foi possível consultar o CEP agora.';
       }
-    });
+    }
 
-    const botoes = document.querySelectorAll('.aba');
-    const paineis = document.querySelectorAll('.painel-card');
+    async function copiarTexto(texto) {
+      try {
+        await navigator.clipboard.writeText(texto);
+        return true;
+      } catch {
+        return false;
+      }
+    }
 
-    botoes.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const alvo = btn.dataset.aba;
-        botoes.forEach((b) => b.classList.toggle('ativa', b === btn));
-        paineis.forEach((p) => p.classList.toggle('oculto', p.dataset.categoria !== alvo));
+    ['nome', 'telefone-cliente', 'data-evento', 'hora-inicio', 'horas', 'tipo-local', 'cep', 'rua', 'bairro', 'numero', 'referencia', 'obs', 'monitor', 'cupom']
+      .forEach((id) => {
+        el(id).addEventListener('input', montarMensagem);
+        el(id).addEventListener('change', montarMensagem);
       });
+
+    el('sem-local').addEventListener('change', alternarLocal);
+    el('btn-cep').addEventListener('click', buscarCep);
+    el('link-wpp-1').addEventListener('click', () => {
+      el('status-msg').textContent = 'Abrindo WhatsApp principal com o orçamento...';
     });
+    el('link-wpp-2').addEventListener('click', () => {
+      el('status-msg').textContent = 'Abrindo segundo WhatsApp com o orçamento...';
+    });
+    el('btn-copiar').addEventListener('click', async () => {
+      const ok = await copiarTexto(montarMensagem());
+      el('status-msg').textContent = ok ? 'Orçamento copiado para a área de transferência.' : 'Não foi possível copiar automaticamente.';
+    });
+
+    montarMensagem();
   </script>
 </body>
 </html>
